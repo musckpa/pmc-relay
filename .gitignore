@@ -1,0 +1,14 @@
+node_modules/
+.wrangler/
+.wrangler-dry/
+# wrangler deploy --dry-run --outdir output (bundled worker, generated)
+.wrangler-dry-root/
+*.log
+.env
+.env.local
+
+# local deployment artifacts from relay-worker (contain secrets, never commit)
+.dev.vars
+.relay-token
+relay-url.txt
+.owner-test-key.json

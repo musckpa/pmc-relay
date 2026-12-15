@@ -1,0 +1,46 @@
+{
+  "name": "tp-chat-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Encrypted chat relay and shared protocol (Node + Cloudflare Worker), separate from the frontend src/chat",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "typecheck": "tsc -p jsconfig.json",
+    "test": "node --test --test-concurrency=1 \"protocol/test/**/*.test.mjs\" \"relay-node/test/**/*.test.mjs\" \"relay-worker/test/**/*.test.mjs\" \"test/**/*.test.mjs\"",
+    "test:protocol": "node --test --test-concurrency=1 \"protocol/test/**/*.test.mjs\"",
+    "test:relay": "node --test --test-concurrency=1 \"relay-node/test/**/*.test.mjs\" \"test/**/*.test.mjs\"",
+    "test:worker": "node --test --test-concurrency=1 \"relay-worker/test/**/*.test.mjs\"",
+    "relay:node": "node relay-node/main.js",
+    "worker:dev": "wrangler dev --config relay-worker/wrangler.jsonc",
+    "worker:deploy": "wrangler deploy --config relay-worker/wrangler.jsonc",
+    "worker:dry-run": "wrangler deploy --dry-run --config relay-worker/wrangler.jsonc --outdir .wrangler-dry",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "ethers": "^6.17.0",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "@types/punycode": "^2.1.4",
+    "@types/ws": "^8.18.2",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.159.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "RELAY_TOKEN": {
+        "description": "**Paste from the app** (Deploy your own node → field 1). Relay access key; never invent one or reuse the example value."
+      },
+      "OWNER_PUBKEY": {
+        "description": "**Paste from the app** (field 2). Public key only; it proves the node belongs to you."
+      },
+      "ALLOWED_ORIGINS": {
+        "description": "**Paste from the app** (field 3), e.g. `https://wallet.example`. Only the app at this origin may connect."
+      }
+    }
+  }
+}

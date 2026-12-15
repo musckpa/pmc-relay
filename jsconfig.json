@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"],
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    /**
+     * The protocol modules are a faithful, line-for-line port of the reference
+     * implementation in docs/chat (plain JS, no JSDoc). Full `strict` would
+     * demand annotating every parameter and would encourage edits that drift
+     * from the reviewed source. Keep the checks that catch real mistakes
+     * (unknown properties, wrong arity, bad imports) and let the conformance
+     * suites prove behaviour.
+     */
+    "strict": false,
+    "noImplicitAny": false,
+    "strictNullChecks": false,
+    "noUncheckedIndexedAccess": false,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  /**
+   * Tests are executed rather than type-checked: they intentionally build
+   * malformed inputs, and JS inference from those literals produces noise
+   * without catching anything the runner does not already catch.
+   */
+  "include": ["protocol/**/*.js", "relay-node/**/*.js"],
+  "exclude": ["relay-worker/**", "node_modules/**", ".wrangler-dry/**"]
+}

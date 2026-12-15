@@ -1,0 +1,133 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pmc-relay",
+  "main": "relay-worker/src/index.js",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "vars": {
+    "RELAY_MODE": "open",
+    "DISABLE_LOGIN_V1": "1",
+    "REQUIRE_POP": "1"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ROOM",
+        "class_name": "Room"
+      },
+      {
+        "name": "LOG",
+        "class_name": "Log"
+      },
+      {
+        "name": "LIMITER",
+        "class_name": "Limiter"
+      },
+      {
+        "name": "DIR",
+        "class_name": "Dir"
+      },
+      {
+        "name": "NONCE",
+        "class_name": "Nonce"
+      },
+      {
+        "name": "REVOKE",
+        "class_name": "Revoke"
+      },
+      {
+        "name": "GROUP",
+        "class_name": "Group"
+      },
+      {
+        "name": "INBOX",
+        "class_name": "Inbox"
+      },
+      {
+        "name": "NODE",
+        "class_name": "Node"
+      },
+      {
+        "name": "ADMISSION",
+        "class_name": "AdmissionDO"
+      },
+      {
+        "name": "GUESTS",
+        "class_name": "GuestDO"
+      },
+      {
+        "name": "VOICE",
+        "class_name": "GroupVoice"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "Room"
+      ]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": [
+        "Limiter",
+        "Dir"
+      ]
+    },
+    {
+      "tag": "v3",
+      "new_sqlite_classes": [
+        "Nonce"
+      ]
+    },
+    {
+      "tag": "v4",
+      "new_sqlite_classes": [
+        "Revoke"
+      ]
+    },
+    {
+      "tag": "v5",
+      "new_sqlite_classes": [
+        "Log"
+      ]
+    },
+    {
+      "tag": "v6",
+      "new_sqlite_classes": [
+        "Group"
+      ]
+    },
+    {
+      "tag": "v7",
+      "new_sqlite_classes": [
+        "Inbox"
+      ]
+    },
+    {
+      "tag": "v8",
+      "new_sqlite_classes": [
+        "Node"
+      ]
+    },
+    {
+      "tag": "v9",
+      "new_sqlite_classes": [
+        "AdmissionDO"
+      ]
+    },
+    {
+      "tag": "v10",
+      "new_sqlite_classes": [
+        "GuestDO"
+      ]
+    },
+    {
+      "tag": "v11",
+      "new_sqlite_classes": [
+        "GroupVoice"
+      ]
+    }
+  ]
+}
